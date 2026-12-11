@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UCHQUN — Admin panel</title>
+  <meta name="theme-color" content="#120b1f">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<header class="admin-top">
+  <div class="admin-wrap admin-top__inner">
+    <a href="./" class="logo logo--sm">
+      <img src="assets/logo.svg" alt="" class="logo__img" width="40" height="40">
+      <span class="logo__text"><span class="logo__name">UCHQUN</span><span class="logo__tag">Admin panel</span></span>
+    </a>
+    <div class="admin-top__actions" id="topActions" hidden>
+      <span class="admin-updated" id="updated"></span>
+      <button class="btn btn--outline admin-btn" id="refresh" type="button">Yangilash</button>
+      <button class="btn btn--outline admin-btn" id="logout" type="button">Chiqish</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap">
+  <!-- Kirish -->
+  <section class="card admin-login" id="login">
+    <h1>Admin panelga kirish</h1>
+    <p>Botdagi <b>ADMIN_CODE</b> maxfiy kodini kiriting. Kod faqat shu brauzer oynasida, yopilguncha saqlanadi.</p>
+    <form id="loginForm" class="form" novalidate>
+      <label class="field"><span>Maxfiy kod</span><input type="password" name="code" autocomplete="current-password" required></label>
+      <button class="btn btn--primary btn--lg btn--block" type="submit">Kirish</button>
+      <p class="form__status" id="loginStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <!-- Ko'rsatkichlar -->
+    <section class="kpis" aria-label="Asosiy ko‘rsatkichlar">
+      <div class="card kpi"><span>Jami buyurtmalar</span><strong id="kTotal">0</strong><small id="kSource"></small></div>
+      <div class="card kpi"><span>Yangi / ishlanmoqda</span><strong id="kOpen">0</strong><small id="kOpenSub"></small></div>
+      <div class="card kpi"><span>Tayyor</span><strong id="kDone">0</strong><small id="kWeek"></small></div>
+      <div class="card kpi"><span>Tushum (tayyor)</span><strong id="kRevenue">0</strong><small id="kPipeline"></small></div>
+      <div class="card kpi"><span>Bot foydalanuvchilari</span><strong id="kUsers">0</strong><small id="kReviews"></small></div>
+    </section>
+
+    <!-- Grafiklar -->
+    <section class="charts">
+      <figure class="card chart">
+        <figcaption><b>Buyurtmalar soni</b><small>oxirgi 14 kun, kun bo‘yicha</small></figcaption>
+        <div class="chart__plot" id="chOrders"></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><b>Tushum, so‘m</b><small>tayyor buyurtmalar, buyurtma sanasi bo‘yicha (shartli hisob)</small></figcaption>
+        <div class="chart__plot" id="chRevenue"></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><b>Holatlar bo‘yicha</b><small>barcha buyurtmalar</small></figcaption>
+        <div class="hbars" id="chStatus"></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><b>Xizmatlar bo‘yicha</b><small>barcha buyurtmalar</small></figcaption>
+        <div class="hbars" id="chService"></div>
+      </figure>
+    </section>
+
+    <!-- Buyurtmalar -->
+    <section class="card admin-block">
+      <div class="admin-block__head">
+        <h2>Buyurtmalar</h2>
+        <div class="admin-tabs" role="tablist" aria-label="Holat bo‘yicha filtr" id="filters">
+          <button class="admin-tab is-active" data-f="all" type="button">Barchasi</button>
+          <button class="admin-tab" data-f="new" type="button">Qabul qilindi</button>
+          <button class="admin-tab" data-f="progress" type="button">Ishlanmoqda</button>
+          <button class="admin-tab" data-f="done" type="button">Tayyor</button>
+          <button class="admin-tab" data-f="cancelled" type="button">Bekor</button>
+        </div>
+      </div>
+      <p class="admin-hint">Holat yoki narx o‘zgarganda avtomatik saqlanadi. Telegram orqali buyurtma bergan mijozga bot xabar yuboradi, “Tayyor” bo‘lganda esa baho so‘raydi.</p>
+      <div class="table-wrap">
+        <table class="orders">
+          <thead><tr><th>№</th><th>Sana</th><th>Manba</th><th>Xizmat</th><th>Mijoz</th><th>Tafsilotlar</th><th>Narx, so‘m</th><th>Holat</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+      <p class="admin-empty" id="ordersEmpty" hidden>Bu holatda buyurtma yo‘q.</p>
+    </section>
+
+    <!-- Fikrlar -->
+    <section class="card admin-block">
+      <div class="admin-block__head"><h2>Mijozlar fikri</h2></div>
+      <p class="admin-hint">Tasdiqlangan fikrlar saytdagi “Mijozlar fikri” bo‘limida avtomatik chiqadi.</p>
+      <div class="admin-reviews" id="reviewsList"></div>
+      <p class="admin-empty" id="reviewsEmpty" hidden>Hozircha fikrlar yo‘q.</p>
+    </section>
+  </div>
+</main>
+
+<div class="chart-tip" id="tip" role="tooltip" hidden></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

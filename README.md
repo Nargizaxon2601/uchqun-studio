@@ -43,11 +43,15 @@ Ushbu sayt **“Tadbirkorlik asoslari”** fanidan **3-mustaqil ish (MT3) — bi
 - Portfolio (filtr bilan)
 - Mini-seriallar
 - Xizmat paketlari (narxlar)
+- Narx kalkulyatori (xizmat, miqdor, muddat → taxminiy narx, shartli hisob)
 - Biz haqimizda
+- Mijozlar fikri (faqat bajarilgan buyurtma egalarining tasdiqlangan fikrlari)
 - Aloqa
 - Buyurtma formasi
+- Buyurtma holati (buyurtma raqami + telefonning oxirgi 4 raqami)
+- Admin panel: `admin.html` (maxfiy kod bilan)
 
-Sayt mobil qurilmalarga moslashgan (responsive).
+Sayt uch tilda: o‘zbek, rus va ingliz (yuqoridagi UZ / RU / EN tugmalari, tanlov eslab qolinadi). Mobil qurilmalarga moslashgan.
 
 ## Texnologiyalar
 
@@ -60,7 +64,9 @@ Sayt mobil qurilmalarga moslashgan (responsive).
 ```
 index.html        — asosiy sahifa
 css/style.css     — dizayn va mobil versiya
-js/main.js        — menyu, filtr, buyurtma formasi
+js/main.js        — menyu, filtr, kalkulyator, buyurtma formasi, holat, fikrlar
+js/i18n.js        — tarjimalar (UZ / RU / EN)
+admin.html, js/admin.js, css/admin.css — admin panel
 bot/              — Telegram bot (Python)
 assets/           — logotip, hero rasmi va boshqa rasmlar
 ```
@@ -80,7 +86,7 @@ Bot `bot/` papkasida: asosiy versiya Cloudflare Workers + D1 da (JavaScript), za
 |---|---|
 | `bot/cloudflare/worker.js` | **asosiy:** Cloudflare Workers + D1 da 24/7 ishlaydigan bot (bepul, kartasiz) |
 | `bot/cloudflare/README.md` | Cloudflare'ga joylash qadamlari |
-| `bot/uchqun_bot.py`, `bot/polling.py`, `bot/start_bot.bat` | zaxira: botni o‘z kompyuterda ishga tushirish (Python) |
+| `bot/uchqun_bot.py`, `bot/polling.py`, `bot/start_bot.bat` | zaxira: botni o‘z kompyuterda ishga tushirish (Python, 1-versiya: holat, fikrlar va 3 til yo‘q) |
 | `bot/app.py`, `bot/setup_pythonanywhere.sh` | Python versiyasi uchun webhook server |
 | `bot/tests/`, `bot/cloudflare/test/` | soxta Telegram server bilan avtomatik testlar |
 
