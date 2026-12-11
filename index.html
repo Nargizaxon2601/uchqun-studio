@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCHQUN — Raqamli ijod studiyasi</title>
+  <meta name="description" content="UCHQUN — sun’iy intellekt yordamida Reels videolar, mini-seriallar, AI reklama roliklari va grafik dizayn tayyorlaydigan raqamli ijod studiyasi.">
+  <meta name="theme-color" content="#120b1f">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Umumiy SVG gradient va ikonlar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb13b"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-video" viewBox="0 0 48 48"><rect x="4" y="12" width="28" height="24" rx="4"/><path d="M32 21l11-6v18l-11-6z"/><path d="M15 19.5v9l7-4.5z"/></symbol>
+  <symbol id="i-clapper" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="24" rx="3"/><path d="M6 18l-1-6 34-6 2 6"/><path d="M13 11l5 6M22 9.5l5 6M31 8l5 6"/><path d="M20 25v10l9-5z"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="4"/><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6"/><path d="M16.5 30l4-12h1l4 12M18 26h6M30 18v12"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 48 48"><path d="M24 5C13.5 5 5 13 5 23s8.5 19 18 19c3 0 4-2 3-4.5-1-2.5 0-4.5 3-4.5h5c5 0 9-3.5 9-9.5C43 13 34.5 5 24 5z"/><circle cx="15" cy="21" r="2.6"/><circle cx="21" cy="13.5" r="2.6"/><circle cx="30" cy="13.5" r="2.6"/><circle cx="35.5" cy="21" r="2.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"/><path d="M8 43c0-9 7-15 16-15s16 6 16 15"/><path d="M21 33l3 4 3-4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 18h36M15 4v9M33 4v9"/><path d="M13 26h4M22 26h4M31 26h4M13 34h4M22 34h4"/><path d="M33 31v6"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="28" rx="5"/><path d="M14 6h8M20 21v9l8-4.5z"/><path d="M5 18h4M5 32h4M39 18h4M39 32h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="25" r="18"/><path d="M24 14v11l7 5"/><path d="M19 4h10"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 48 48"><path d="M27 4L9 27h13l-3 17 20-25H26z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 48 48"><rect x="6" y="17" width="36" height="9" rx="2"/><path d="M9 26v16h30V26M24 17v25"/><path d="M24 17c-4-8-12-9-12-3 0 3 6 3 12 3zM24 17c4-8 12-9 12-3 0 3-6 3-12 3z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3.2L2.9 10.4c-1 .4-1 1.8.1 2.1l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.7.5 1.8.1 2-.8l3-15.4c.2-1-.7-1.8-1.6-1.4zM9.2 14.2l9-7.6-7.2 9-.5 3.3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.8l12.3-8.2c.6-.4.6-1.2 0-1.6L7.6 3c-.7-.5-1.6 0-1.6.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s14-13 14-24a14 14 0 10-28 0c0 11 14 24 14 24z"/><circle cx="24" cy="20" r="5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 8h32a4 4 0 014 4v20a4 4 0 01-4 4H20l-9 8v-8H8a4 4 0 01-4-4V12a4 4 0 014-4z"/><path d="M14 19h20M14 26h12"/></symbol>
+  <symbol id="i-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l5.6 12.2 13.4 1.5-10 9 2.8 13.1L24 34.1l-11.8 6.7L15 27.7l-10-9 13.4-1.5z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 48 48"><path d="M38 15V10a3 3 0 00-3-3H9a4 4 0 00-4 4v26a4 4 0 004 4h29a3 3 0 003-3v-6"/><path d="M5 11a4 4 0 004 4h29a3 3 0 013 3v5"/><rect x="29" y="23" width="14" height="9" rx="2"/><circle cx="34" cy="27.5" r="1.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 48 48"><path d="M28 34l-8-8C24 14 32 6 43 5c-1 11-9 19-15 29z"/><path d="M20 26l-8-1 6-8h8M28 34l1 8 8-6v-8"/><circle cx="33" cy="15" r="3"/><path d="M13 35c-3 1-5 4-6 8 4-1 7-3 8-6"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 48 48"><path d="M6 16l9 10 9-16 9 16 9-10-4 22H10z"/><path d="M10 43h28"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 48 48"><path d="M13 7h22l9 12-20 23L4 19z"/><path d="M4 19h40M18 7l-4 12 10 23 10-23-4-12"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm0 2.4V8l8 5 8-5v-.6l-8 5z"/></symbol>
+  <symbol id="i-pinfill" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#bosh" class="logo" aria-label="UCHQUN bosh sahifa">
+      <img src="assets/logo.svg" alt="" class="logo__img" width="58" height="58">
+      <span class="logo__text">
+        <span class="logo__name">UCHQUN</span>
+        <span class="logo__tag">Raqamli ijod studiyasi</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Asosiy menyu">
+      <a href="#bosh" class="nav__link is-active">Bosh sahifa</a>
+      <a href="#xizmatlar" class="nav__link">Xizmatlar</a>
+      <a href="#portfolio" class="nav__link">Portfolio</a>
+      <a href="#mini-seriallar" class="nav__link">Mini-seriallar</a>
+      <a href="#narxlar" class="nav__link">Narxlar</a>
+      <a href="#biz-haqimizda" class="nav__link">Biz haqimizda</a>
+      <a href="#aloqa" class="nav__link">Aloqa</a>
+      <a href="#buyurtma" class="btn btn--primary nav__cta-mobile"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtma berish</a>
+    </nav>
+
+    <a href="#buyurtma" class="btn btn--primary header__cta"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtma berish</a>
+
+    <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="bosh">
+  <div class="hero__visual" aria-hidden="true">
+    <picture>
+      <source srcset="assets/hero.webp" type="image/webp">
+      <img src="assets/hero.jpg" alt="" width="1964" height="1050">
+    </picture>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="pill">AI <i>•</i> Video <i>•</i> Dizayn <i>•</i> Mini-serial</span>
+      <h1 class="hero__title">Sun’iy intellekt bilan <span class="grad-text">kreativ videolar yarating!</span></h1>
+      <p class="hero__text">Reklama roliklari, Instagram mini-seriallar, dizayn va boshqa raqamli kontentlarni biznesingiz uchun tez, sifatli va hamyonbop narxda tayyorlaymiz.</p>
+      <div class="hero__buttons">
+        <a href="#xizmatlar" class="btn btn--primary btn--lg"><svg class="ic-fill"><use href="#i-play"/></svg>Xizmatlarni ko‘rish</a>
+        <a href="#" class="btn btn--outline btn--lg js-bot-link"><svg class="ic-fill"><use href="#i-send"/></svg>Telegram botga o‘tish</a>
+      </div>
+      <ul class="stats">
+        <li class="stat">
+          <svg class="ic ic--stat"><use href="#i-frame"/></svg>
+          <div><strong>6</strong><span>Xizmat yo‘nalishi</span></div>
+        </li>
+        <li class="stat">
+          <svg class="ic ic--stat"><use href="#i-clock"/></svg>
+          <div><strong>24 soat</strong><span>Javob muddati</span></div>
+        </li>
+        <li class="stat">
+          <svg class="ic ic--stat"><use href="#i-bolt"/></svg>
+          <div><strong>Bepul</strong><span>Sinov namunasi</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== XIZMATLAR ===== -->
+<section class="section section--services" id="xizmatlar">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Xizmatlarimiz</h2>
+      <p class="section__sub">Biz sizga raqamli ijodning to‘liq yechimini taklif qilamiz.</p>
+    </div>
+    <div class="services">
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-video"/></svg>
+        <h3>Reels videolar</h3>
+        <p>Instagram uchun qisqa va jozibali videolar</p>
+      </article>
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-clapper"/></svg>
+        <h3>Mini-seriallar</h3>
+        <p>Qisqa hikoyali seriallar (3–5 qism)</p>
+      </article>
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-ai"/></svg>
+        <h3>AI reklama roliklari</h3>
+        <p>Sun’iy intellekt yordamida kreativ reklamalar</p>
+      </article>
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-palette"/></svg>
+        <h3>Grafik dizayn</h3>
+        <p>Logotip, banner va reklama maketlari</p>
+      </article>
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-user"/></svg>
+        <h3>Virtual qahramonlar</h3>
+        <p>Brend uchun AI obrazlar va boshlovchilar</p>
+      </article>
+      <article class="card service">
+        <svg class="ic ic--card"><use href="#i-calendar"/></svg>
+        <h3>Kontent reja</h3>
+        <p>Instagram uchun haftalik va oylik kontent rejalar</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Portfolio</h2>
+      <p class="section__sub">Bizning ijodiy ishlarimiz bilan tanishing.</p>
+    </div>
+
+    <div class="filters" aria-label="Portfolio filtri">
+      <button class="filter is-active" data-filter="all">Barchasi</button>
+      <button class="filter" data-filter="reels">Reels</button>
+      <button class="filter" data-filter="serial">Mini-serial</button>
+      <button class="filter" data-filter="reklama">Reklama</button>
+      <button class="filter" data-filter="dizayn">Dizayn</button>
+    </div>
+
+    <div class="works">
+      <article class="work" data-cat="reklama">
+        <img src="assets/img/reklama-roligi.jpg" alt="Quloqchin reklama roligi kadri" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Reklama roligi</span><span class="work__time">0:30</span></div>
+      </article>
+      <article class="work" data-cat="reels">
+        <img src="assets/img/kafe-reels.jpg" alt="Kafe uchun Reels kadri" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Kafe Reels</span><span class="work__time">0:20</span></div>
+      </article>
+      <article class="work" data-cat="serial">
+        <img src="assets/img/mini-serial-1.jpg" alt="Mini-serial 1-qism kadri" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Mini-serial (1-qism)</span><span class="work__time">2:15</span></div>
+      </article>
+      <article class="work" data-cat="dizayn">
+        <img src="assets/img/brend-logotipi.jpg" alt="Brend logotipi namunasi" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Brend logotipi</span><span class="work__time"></span></div>
+      </article>
+      <article class="work" data-cat="reklama">
+        <img src="assets/img/mahsulot-reklama.jpg" alt="Burger mahsulot reklamasi kadri" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Mahsulot reklama</span><span class="work__time">0:25</span></div>
+      </article>
+      <article class="work" data-cat="dizayn">
+        <img src="assets/img/instagram-dizayn.jpg" alt="Instagram dizayn namunasi" loading="lazy">
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Instagram dizayn</span><span class="work__time"></span></div>
+      </article>
+    </div>
+    <p class="note">* Portfolio’dagi ishlar studiya imkoniyatini ko‘rsatish uchun tayyorlangan namunaviy ishlar.</p>
+  </div>
+</section>
+
+<!-- ===== MINI-SERIALLAR ===== -->
+<section class="section section--glow" id="mini-seriallar">
+  <div class="container split">
+    <div class="split__text">
+      <h2 class="section__title section__title--left">Instagram mini-seriallar</h2>
+      <p class="section__sub section__sub--left">Brendingizni qiziqarli hikoya orqali taniting.<br>Qisqa, ta’sirli va esda qolarli seriallar.</p>
+      <ul class="features">
+        <li><svg class="ic"><use href="#i-clapper"/></svg>3–5 qismli hikoya</li>
+        <li><svg class="ic"><use href="#i-star"/></svg>Brend integratsiyasi</li>
+        <li><svg class="ic"><use href="#i-chat"/></svg>Ijtimoiy tarmoqlar uchun mos</li>
+        <li><svg class="ic"><use href="#i-palette"/></svg>Kreativ ssenariy va montaj</li>
+      </ul>
+      <a href="#portfolio" class="btn btn--primary btn--lg js-show-serial">Mini-seriallarimizni ko‘rish</a>
+    </div>
+    <div class="split__media">
+      <img src="assets/img/mini-serial-kolaj.jpg" alt="“Kichik Kafe Hikoyasi” mini-serial namunasi" class="collage" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== NARXLAR ===== -->
+<section class="section section--services" id="narxlar">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Xizmat paketlari</h2>
+      <p class="section__sub">Sizning ehtiyojingizga mos qulay paketlarni tanlang.</p>
+    </div>
+
+    <div class="prices">
+      <article class="card price">
+        <svg class="ic price__ic"><use href="#i-rocket"/></svg>
+        <h3 class="price__name">START</h3>
+        <div class="price__value">300 000 <span>so‘m</span></div>
+        <ul class="price__list">
+          <li><svg class="ic"><use href="#i-check"/></svg>1 ta Reels video</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>2 ta reklama dizayni</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Oddiy kontent g‘oyasi</li>
+        </ul>
+        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="START">Tanlash</a>
+      </article>
+
+      <article class="card price price--popular">
+        <span class="price__ribbon">Tavsiya etiladi</span>
+        <svg class="ic price__ic"><use href="#i-crown"/></svg>
+        <h3 class="price__name">BUSINESS</h3>
+        <div class="price__value">900 000 <span>so‘m</span></div>
+        <ul class="price__list">
+          <li><svg class="ic"><use href="#i-check"/></svg>3 ta Reels video</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>5 ta reklama dizayni</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>1 ta reklama ssenariysi</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Kontent reja</li>
+        </ul>
+        <a href="#buyurtma" class="btn btn--primary btn--block js-choose" data-plan="BUSINESS">Tanlash</a>
+      </article>
+
+      <article class="card price">
+        <svg class="ic price__ic"><use href="#i-diamond"/></svg>
+        <h3 class="price__name">PREMIUM</h3>
+        <div class="price__value">1 500 000 <span>so‘m</span></div>
+        <ul class="price__list">
+          <li><svg class="ic"><use href="#i-check"/></svg>5 ta Reels video</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>1 ta 3 qismli mini-serial</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>5 ta reklama dizayni</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Kontent strategiyasi</li>
+        </ul>
+        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="PREMIUM">Tanlash</a>
+      </article>
+    </div>
+    <p class="note note--center">* Narxlar shartli hisob asosidagi namunaviy narxlar. Yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+  </div>
+</section>
+
+<!-- ===== BIZ HAQIMIZDA ===== -->
+<section class="section section--glow" id="biz-haqimizda">
+  <div class="container split split--about">
+    <div class="split__text">
+      <h2 class="section__title section__title--left">Biz haqimizda</h2>
+      <p class="section__sub section__sub--left">UCHQUN — sun’iy intellekt va zamonaviy texnologiyalar asosida raqamli kontent yaratuvchi kreativ studiya. Biz g‘oyalarni zamonaviy videolar, dizaynlar va hikoyali seriallar orqali hayotga tatbiq etamiz.</p>
+      <ul class="stats stats--about">
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-frame"/></svg><strong>6</strong><span>Xizmat turi</span></li>
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-wallet"/></svg><strong>3</strong><span>Paket</span></li>
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-clock"/></svg><strong>24 soat</strong><span>Javob muddati</span></li>
+      </ul>
+    </div>
+    <figure class="split__media team">
+      <img src="assets/img/jamoa.jpg" alt="UCHQUN jamoasi obrazi (AI illyustratsiya)" loading="lazy">
+      <figcaption>Illyustratsiya: AI yordamida yaratilgan obraz</figcaption>
+    </figure>
+  </div>
+  <div class="container about-cards">
+    <div class="card about-card">
+      <svg class="ic about-card__ic"><use href="#i-target"/></svg>
+      <div><h4>Bizning maqsadimiz</h4><p>Kichik bizneslar uchun qulay, kreativ va samarali media yechimlar yaratish.</p></div>
+    </div>
+    <div class="card about-card">
+      <svg class="ic about-card__ic"><use href="#i-diamond"/></svg>
+      <div><h4>Bizning qadriyatlarimiz</h4><p>Ijodkorlik <i>•</i> Sifat <i>•</i> Ishonch <i>•</i> Natija</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ALOQA ===== -->
+<section class="section section--services" id="aloqa">
+  <div class="container split split--contact">
+    <div class="split__text">
+      <h2 class="section__title section__title--left">Biz bilan bog‘laning</h2>
+      <p class="section__sub section__sub--left">Savollaringiz bormi? Biz har doim aloqadamiz!</p>
+      <div class="contacts">
+        <a class="contact-card" href="#" data-contact="telegram"><span class="contact-card__ic contact-card__ic--tg"><svg class="ic-fill"><use href="#i-send"/></svg></span><span><b>Telegram</b><small data-value="telegram">Bot tez orada ishga tushadi</small></span></a>
+        <a class="contact-card" href="#" data-contact="phone"><span class="contact-card__ic contact-card__ic--ph"><svg class="ic-fill"><use href="#i-phone"/></svg></span><span><b>Telefon</b><small data-value="phone">Tez orada e’lon qilinadi</small></span></a>
+        <a class="contact-card" href="#" data-contact="email"><span class="contact-card__ic contact-card__ic--em"><svg class="ic-fill"><use href="#i-mail"/></svg></span><span><b>Email</b><small data-value="email">Tez orada e’lon qilinadi</small></span></a>
+        <div class="contact-card"><span class="contact-card__ic contact-card__ic--loc"><svg class="ic-fill"><use href="#i-pinfill"/></svg></span><span><b>Manzil</b><small>Farg‘ona shahri</small></span></div>
+      </div>
+    </div>
+    <div class="map" aria-label="Farg‘ona shahri xaritasi (sxematik)">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="420" fill="#170f27"/>
+        <g stroke="#2a1d44" stroke-width="10" fill="none" stroke-linecap="round">
+          <path d="M-20 300 C120 260 220 280 330 230 S520 120 640 140"/>
+          <path d="M80 -20 C110 120 140 240 120 440"/>
+          <path d="M-20 90 C150 110 330 70 640 60"/>
+          <path d="M380 -20 C360 140 420 300 400 440"/>
+        </g>
+        <g stroke="#22183a" stroke-width="5" fill="none">
+          <path d="M0 180 L600 210"/><path d="M0 370 L600 330"/><path d="M230 0 L260 420"/><path d="M520 0 L500 420"/>
+          <path d="M0 30 L250 160 L600 250"/><path d="M160 420 L330 160 L560 0"/>
+          <path d="M40 240 L200 230 M300 300 L470 280 M440 60 L470 180"/>
+        </g>
+        <g stroke="#1d1531" stroke-width="2" fill="none">
+          <path d="M0 130 H600 M0 260 H600 M0 345 H600 M170 0 V420 M310 0 V420 M450 0 V420 M560 0 V420"/>
+        </g>
+        <path d="M-20 400 C150 360 260 400 360 380 S520 340 640 360" stroke="#2b1f52" stroke-width="16" fill="none" opacity=".7"/>
+      </svg>
+      <div class="map__pin"><svg class="ic-fill"><use href="#i-pinfill"/></svg></div>
+      <div class="map__label"><b>Farg‘ona</b><small>Farg‘ona shahri, markaz</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUYURTMA ===== -->
+<section class="section section--glow" id="buyurtma">
+  <div class="container split split--order">
+    <div class="split__text">
+      <h2 class="section__title section__title--left">Buyurtma berish</h2>
+      <p class="section__sub section__sub--left">Kerakli xizmatni tanlang va ma’lumotlaringizni qoldiring.</p>
+      <img src="assets/img/klaper.jpg" alt="" class="order__art" loading="lazy">
+    </div>
+
+    <form class="card form" id="orderForm" novalidate>
+      <label class="field">
+        <span>Xizmat turi</span>
+        <select name="service" id="serviceSelect">
+          <option>Reels video</option>
+          <option>Mini-serial</option>
+          <option>AI reklama roligi</option>
+          <option>Grafik dizayn</option>
+          <option>Virtual qahramon</option>
+          <option>Kontent reja</option>
+          <option>START paketi</option>
+          <option>BUSINESS paketi</option>
+          <option>PREMIUM paketi</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Ism va familiya</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="field">
+        <span>Telefon raqam</span>
+        <input type="tel" name="phone" placeholder="+998 90 123 45 67" required autocomplete="tel" inputmode="tel">
+      </label>
+      <label class="field">
+        <span>Buyurtma tafsilotlari</span>
+        <textarea name="message" rows="3" placeholder="(Video mavzusi, g‘oya yoki qo‘shimcha talablar...)"></textarea>
+      </label>
+      <button type="submit" class="btn btn--primary btn--lg btn--block"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtmani yuborish</button>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#bosh" class="logo logo--sm">
+      <img src="assets/logo.svg" alt="" class="logo__img" width="44" height="44">
+      <span class="logo__text"><span class="logo__name">UCHQUN</span><span class="logo__tag">Raqamli ijod studiyasi</span></span>
+    </a>
+    <nav class="footer__nav" aria-label="Pastki menyu">
+      <a href="#xizmatlar">Xizmatlar</a><a href="#portfolio">Portfolio</a><a href="#mini-seriallar">Mini-seriallar</a><a href="#narxlar">Narxlar</a><a href="#biz-haqimizda">Biz haqimizda</a><a href="#aloqa">Aloqa</a>
+    </nav>
+    <p class="footer__copy">© 2026 UCHQUN. “Tadbirkorlik asoslari” fanidan o‘quv loyihasi.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
