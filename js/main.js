@@ -6,7 +6,7 @@ const CONFIG = {
   telegramBotUrl: "https://t.me/UchqunStudio_bot",
   // Bot serveri manzili (masalan "https://.../order"). Token bu yerda YO‘Q.
   // Bo‘sh bo‘lsa, forma mijozni tanlangan xizmat bilan Telegram botga yo‘naltiradi.
-  orderEndpoint: "",
+  orderEndpoint: "https://uchqun-bot.nargizaxon592.workers.dev/order",
   phone: "",               // masalan: "+998 90 123 45 67"
   email: ""                // masalan: "info@uchqun.uz"
 };
@@ -125,20 +125,24 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus("Rahmat! Buyurtmangiz" + (out.id ? " №" + out.id : "") + " yuborildi. 24 soat ichida bog‘lanamiz.", "ok");
         form.reset();
       } catch {
-        setStatus("Yuborishda xatolik. Iltimos, qayta urinib ko‘ring yoki buyurtmani Telegram bot orqali bering: @" +
-          CONFIG.telegramBotUrl.split("/").pop(), "err");
+        // Server javob bermasa, buyurtma Telegram botda yakunlanadi
+        setStatus("Server bilan aloqa bo‘lmadi. Buyurtmani Telegram botda yakunlash uchun bot ochilmoqda...", "err");
+        openBot(data.service);
       } finally {
         btn.disabled = false;
       }
     } else if (CONFIG.telegramBotUrl) {
-      // Buyurtma Telegram botda yakunlanadi: tanlangan xizmat botga uzatiladi
-      const idx = [...serviceSelect.options].findIndex(o => o.value === data.service);
-      const url = CONFIG.telegramBotUrl + "?start=" + (idx >= 0 ? "svc_" + idx : "order");
       setStatus("Rahmat! Buyurtmani yakunlash uchun Telegram botimiz ochilmoqda...", "ok");
-      const win = window.open(url, "_blank");
-      if (win) win.opener = null; else location.href = url;
+      openBot(data.service);
     }
   });
+  // Tanlangan xizmat bilan botni ochish (?start=svc_N)
+  function openBot(service) {
+    const idx = [...serviceSelect.options].findIndex(o => o.value === service);
+    const url = CONFIG.telegramBotUrl + "?start=" + (idx >= 0 ? "svc_" + idx : "order");
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null; else location.href = url;
+  }
   function setStatus(text, type) {
     status.textContent = text;
     status.className = "form__status is-" + type;
