@@ -101,7 +101,7 @@ Qadamlar: [bot/cloudflare/README.md](bot/cloudflare/README.md).
 
 Bot kompyuter yoqiq va qora oyna ochiq turgan paytda ishlaydi. Buyurtmalar `bot/uchqun.db` faylida saqlanadi.
 
-Sayt formasi: `js/main.js` dagi `orderEndpoint` bo‘sh bo‘lsa, forma mijozni tanlangan xizmat bilan botga yo‘naltiradi (`t.me/UchqunStudio_bot?start=svc_N`), buyurtma botda yakunlanadi. Bot doimiy serverga joylansa, `orderEndpoint` ga `https://SERVER/order` yoziladi va forma buyurtmani to‘g‘ridan-to‘g‘ri yuboradi (`bot/app.py`, PythonAnywhere uchun `bot/setup_pythonanywhere.sh`).
+Sayt formasi buyurtmani `https://uchqun-bot.nargizaxon592.workers.dev/order` ga yuboradi; server javob bermasa, mijoz tanlangan xizmat bilan botga yo‘naltiriladi (`?start=svc_N`).
 
 ### Boshqa tizimlarda va testlar
 
