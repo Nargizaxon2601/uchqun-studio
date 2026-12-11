@@ -424,6 +424,8 @@ class UchqunBot:
             self.api.send(uid, welcome_text(user.get("first_name", "")), MAIN_MENU)
             if arg == "order":
                 self.start_order(uid)
+            elif arg.startswith("svc_") and arg[4:].isdigit() and int(arg[4:]) < len(ORDER_CHOICES):
+                self.start_order(uid, preset=ORDER_CHOICES[int(arg[4:])])
             elif arg.startswith("plan_"):
                 plan = arg[5:].upper()
                 if plan in {p[0] for p in PACKAGES}:
