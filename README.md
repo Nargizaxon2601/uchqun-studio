@@ -15,7 +15,7 @@ Ushbu sayt **“Tadbirkorlik asoslari”** fanidan **3-mustaqil ish (MT3) — bi
 | **Muammo** | Kichik do‘kon, kafe va salonlarda professional videograf yoki dizayner yollashga mablag‘ yetmaydi, ijtimoiy tarmoqlardagi kontent esa sotuvga bevosita ta’sir qiladi. |
 | **Yechim** | AI vositalari va zamonaviy montaj yordamida sifatli kontentni qisqa muddatda va hamyonbop narxda tayyorlash. |
 | **Mijozlar** | Farg‘ona shahridagi kichik biznes egalari, yakka tartibdagi tadbirkorlar, onlayn do‘konlar. |
-| **Sotuv kanali** | Sayt, Instagram va Telegram bot (ishlab chiqilmoqda). |
+| **Sotuv kanali** | Sayt, Instagram va Telegram bot [@UchqunStudio_bot](https://t.me/UchqunStudio_bot). |
 
 ## Xizmatlar
 
@@ -61,23 +61,58 @@ Sayt mobil qurilmalarga moslashgan (responsive).
 index.html        — asosiy sahifa
 css/style.css     — dizayn va mobil versiya
 js/main.js        — menyu, filtr, buyurtma formasi
+bot/              — Telegram bot (Python)
 assets/           — logotip, hero rasmi va boshqa rasmlar
 ```
 
-## Telegram botni ulash
+## Telegram bot — @UchqunStudio_bot
 
-Bot tayyor bo‘lgach `js/main.js` faylining boshidagi `CONFIG` qismini to‘ldirish kifoya:
+Bot `bot/` papkasida (Python, Flask + requests). Imkoniyatlari:
 
-```js
-const CONFIG = {
-  telegramBotUrl: "https://t.me/BOT_NOMI",   // "Telegram botga o‘tish" tugmasi
-  orderEndpoint: "https://.../order",         // buyurtma formasi JSON yuboradigan manzil
-  phone: "+998 .. ... .. ..",
-  email: "..."
-};
+- **/start** — salomlashish va menyu: Xizmatlar, Narxlar, Portfolio, Buyurtma berish, Aloqa;
+- **Buyurtma berish** — 4 bosqich: xizmat turi → ism → telefon («📱 Raqamni yuborish» tugmasi) → tafsilotlar → tasdiqlash;
+- har bir buyurtma studiya egasiga Telegram orqali darhol yuboriladi va SQLite bazaga yoziladi;
+- **sayt formasi** ham buyurtmani bot serveriga (`/order`) yuboradi, u esa egaga yetkazadi. Bot tokeni saytda yo‘q, faqat serverda;
+- **/stats** (faqat egasi uchun) — jami buyurtmalar, bot va sayt bo‘yicha, bugun / 7 kun, xizmatlar kesimida; **/oxirgi** — oxirgi 10 ta buyurtma;
+- botga yozilgan oddiy savollar ham egaga yetkaziladi.
+
+| Fayl | Vazifasi |
+|---|---|
+| `bot/uchqun_bot.py` | bot mantiqi, matnlar, SQLite baza |
+| `bot/app.py` | webhook rejimi (hosting uchun) va sayt formasi uchun `/order` |
+| `bot/polling.py` | kompyuterda sinash uchun |
+| `bot/setup_pythonanywhere.sh` | PythonAnywhere'da bir buyruq bilan sozlash |
+| `bot/tests/` | soxta Telegram server bilan avtomatik testlar |
+
+### Xavfsizlik
+
+Token faqat `bot/.env` faylida saqlanadi, u `.gitignore` orqali git'dan chiqarilgan. Webhook so‘rovlari maxfiy sarlavha bilan tekshiriladi, sayt formasi faqat sayt manzilidan qabul qilinadi va bitta IP'dan 10 daqiqada 5 tadan ortiq so‘rov rad etiladi.
+
+### PythonAnywhere'ga joylash (bepul, 24/7)
+
+1. https://www.pythonanywhere.com → **Pricing & signup → Create a Beginner account** (bepul). Username: `uchqunstudio`.
+2. **Web** bo‘limi → **Add a new web app** → *Next* → **Manual configuration** → **Python 3.10** (yoki undan yangi) → *Next*.
+3. **Consoles** bo‘limi → **Bash** → quyidagini kiriting:
+   ```bash
+   git clone https://github.com/Nargizaxon2601/uchqun-studio.git && bash uchqun-studio/bot/setup_pythonanywhere.sh
+   ```
+   Skript bot tokenini (ekranda ko‘rinmaydi) va o‘zingiz o‘ylab topgan maxfiy kodni so‘raydi.
+4. **Web** bo‘limida yashil **Reload** tugmasini bosing. `https://uchqunstudio.pythonanywhere.com` sahifasida `"ok": true` chiqadi.
+5. Telegram'da @UchqunStudio_bot ga `/admin MAXFIY_KOD` yozing: endi buyurtmalar sizga keladi.
+
+Bepul tarifda ilovani har 3 oyda bir marta **Web → "Run until 3 months from today"** tugmasi bilan uzaytirish kerak.
+
+Agar username boshqacha bo‘lsa, `js/main.js` dagi `orderEndpoint` manzilini `https://USERNAME.pythonanywhere.com/order` ga o‘zgartiring.
+
+### Kompyuterda sinash
+
+```bash
+cd bot
+pip install -r requirements.txt
+cp .env.example .env      # BOT_TOKEN va ADMIN_CODE ni to‘ldiring
+python polling.py         # botni ishga tushirish
+python -m unittest discover -s tests -v   # testlar
 ```
-
-Hozircha buyurtma formasi sinov rejimida ishlaydi (ma’lumot brauzerda saqlanadi).
 
 ## Saytni kompyuterda ochish
 
