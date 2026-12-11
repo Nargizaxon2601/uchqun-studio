@@ -3,8 +3,9 @@
 /* ====== SOZLAMALAR ======
    Telegram bot tayyor bo‘lganda shu yerni to‘ldiring. */
 const CONFIG = {
-  telegramBotUrl: "",      // masalan: "https://t.me/uchqun_studio_bot"
-  orderEndpoint: "",       // buyurtmani qabul qiluvchi manzil (bot server / webhook)
+  telegramBotUrl: "https://t.me/UchqunStudio_bot",
+  // Bot serveri (PythonAnywhere). Token bu yerda YO‘Q, u faqat serverda saqlanadi.
+  orderEndpoint: "https://uchqunstudio.pythonanywhere.com/order",
   phone: "",               // masalan: "+998 90 123 45 67"
   email: ""                // masalan: "info@uchqun.uz"
 };
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Telegram bot havolasi */
   document.querySelectorAll(".js-bot-link, [data-contact='telegram']").forEach(a => {
     if (CONFIG.telegramBotUrl) {
-      a.href = CONFIG.telegramBotUrl;
+      a.href = CONFIG.telegramBotUrl + "?start=sayt";
       a.target = "_blank";
       a.rel = "noopener";
     } else {
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Kontaktlar */
   const tgValue = document.querySelector("[data-value='telegram']");
-  if (CONFIG.telegramBotUrl && tgValue) tgValue.textContent = "@" + CONFIG.telegramBotUrl.split("/").pop();
+  if (CONFIG.telegramBotUrl && tgValue) tgValue.textContent = "@" + CONFIG.telegramBotUrl.split("/").pop().split("?")[0];
   const phoneCard = document.querySelector("[data-contact='phone']");
   if (CONFIG.phone) {
     phoneCard.href = "tel:" + CONFIG.phone.replace(/\s/g, "");
@@ -109,17 +110,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const order = { ...data, sana: new Date().toLocaleString("uz-UZ") };
 
     if (CONFIG.orderEndpoint) {
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      setStatus("Yuborilmoqda...", "ok");
       try {
         const res = await fetch(CONFIG.orderEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(order)
         });
-        if (!res.ok) throw new Error(res.status);
-        setStatus("Rahmat! Buyurtmangiz yuborildi. 24 soat ichida bog‘lanamiz.", "ok");
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || res.status);
+        setStatus("Rahmat! Buyurtmangiz" + (out.id ? " №" + out.id : "") + " yuborildi. 24 soat ichida bog‘lanamiz.", "ok");
         form.reset();
       } catch {
-        setStatus("Yuborishda xatolik. Iltimos, keyinroq qayta urinib ko‘ring.", "err");
+        setStatus("Yuborishda xatolik. Iltimos, qayta urinib ko‘ring yoki buyurtmani Telegram bot orqali bering: @" +
+          CONFIG.telegramBotUrl.split("/").pop(), "err");
+      } finally {
+        btn.disabled = false;
       }
     } else {
       // Bot ulanmaguncha: buyurtma brauzerda saqlanadi (sinov rejimi)
