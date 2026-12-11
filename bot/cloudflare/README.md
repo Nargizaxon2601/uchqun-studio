@@ -21,6 +21,21 @@ Bepul tarif: kuniga 100 000 so‘rov, D1 da kuniga 5 mln o‘qish va 100 000 yoz
 Sayt formasi to‘g‘ridan-to‘g‘ri yuborishi uchun `js/main.js` dagi `orderEndpoint` ga
 `https://uchqun-bot.<SUBDOMEN>.workers.dev/order` yoziladi.
 
+## Kodni yangilash (yangi versiya chiqqanda)
+
+1. Cloudflare → **Workers & Pages → uchqun-bot → Edit code**.
+2. Muharrirdagi hamma kodni o‘chirib, [worker.js](https://raw.githubusercontent.com/Nargizaxon2601/uchqun-studio/main/bot/cloudflare/worker.js) ning yangi matnini qo‘ying → **Deploy**.
+3. Brauzerda `https://uchqun-bot.<SUBDOMEN>.workers.dev/setup?code=KOD` ni bir marta oching (bot buyruqlari yangilanadi).
+
+Baza (D1), token va kod o‘zgarmaydi, eski buyurtmalar saqlanib qoladi: yangi ustunlar avtomatik qo‘shiladi.
+
+## Imkoniyatlar (2-versiya)
+
+- **3 til:** bot foydalanuvchi Telegram tilidan (o‘zbek, rus, ingliz) tilni aniqlaydi, «🌐 Til» tugmasi bilan almashtiriladi.
+- **Buyurtma holati:** Qabul qilindi → Ishlanmoqda → Tayyor (yoki Bekor). Egasi buyurtma xabaridagi tugmalar yoki admin panel orqali o‘zgartiradi, mijozga bot xabar yuboradi. Mijoz «📦 Buyurtma holati» tugmasi yoki saytdagi bo‘lim orqali ko‘radi (sayt: buyurtma raqami + telefonning oxirgi 4 raqami).
+- **Mijozlar fikri:** buyurtma «Tayyor» bo‘lganda bot mijozdan 1–5 baho va fikr so‘raydi. Fikr egasi tasdiqlagandan keyingina saytda chiqadi. Soxta fikr qo‘shib bo‘lmaydi.
+- **Admin panel:** `https://nargizaxon2601.github.io/uchqun-studio/admin.html` — ADMIN_CODE bilan kiriladi: ko‘rsatkichlar, 14 kunlik grafiklar, buyurtmalar jadvali (holat va narxni o‘zgartirish), fikrlarni tasdiqlash. 10 daqiqada 10 marta noto‘g‘ri kod kiritilsa, vaqtincha bloklanadi.
+
 ## Xavfsizlik
 
 Token faqat Cloudflare'dagi Secret'da saqlanadi: kodda ham, saytda ham yo‘q. Telegram so‘rovlari

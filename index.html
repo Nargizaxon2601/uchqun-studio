@@ -56,22 +56,29 @@
       <img src="assets/logo.svg" alt="" class="logo__img" width="58" height="58">
       <span class="logo__text">
         <span class="logo__name">UCHQUN</span>
-        <span class="logo__tag">Raqamli ijod studiyasi</span>
+        <span class="logo__tag" data-i18n>Raqamli ijod studiyasi</span>
       </span>
     </a>
 
     <nav class="nav" id="nav" aria-label="Asosiy menyu">
-      <a href="#bosh" class="nav__link is-active">Bosh sahifa</a>
-      <a href="#xizmatlar" class="nav__link">Xizmatlar</a>
-      <a href="#portfolio" class="nav__link">Portfolio</a>
-      <a href="#mini-seriallar" class="nav__link">Mini-seriallar</a>
-      <a href="#narxlar" class="nav__link">Narxlar</a>
-      <a href="#biz-haqimizda" class="nav__link">Biz haqimizda</a>
-      <a href="#aloqa" class="nav__link">Aloqa</a>
-      <a href="#buyurtma" class="btn btn--primary nav__cta-mobile"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtma berish</a>
+      <a href="#bosh" class="nav__link is-active" data-i18n>Bosh sahifa</a>
+      <a href="#xizmatlar" class="nav__link" data-i18n>Xizmatlar</a>
+      <a href="#portfolio" class="nav__link" data-i18n>Portfolio</a>
+      <a href="#mini-seriallar" class="nav__link" data-i18n>Mini-seriallar</a>
+      <a href="#narxlar" class="nav__link" data-i18n>Narxlar</a>
+      <a href="#biz-haqimizda" class="nav__link" data-i18n>Biz haqimizda</a>
+      <a href="#aloqa" class="nav__link" data-i18n>Aloqa</a>
+      <a href="#holat" class="nav__link" data-i18n>Buyurtma holati</a>
+      <a href="#buyurtma" class="btn btn--primary nav__cta-mobile"><svg class="ic-fill"><use href="#i-send"/></svg><span data-i18n>Buyurtma berish</span></a>
     </nav>
 
-    <a href="#buyurtma" class="btn btn--primary header__cta"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtma berish</a>
+    <div class="lang" role="group" aria-label="Til / Язык / Language">
+      <button type="button" class="lang__btn is-active" data-lang="uz" lang="uz" title="O‘zbekcha">UZ</button>
+      <button type="button" class="lang__btn" data-lang="ru" lang="ru" title="Русский">RU</button>
+      <button type="button" class="lang__btn" data-lang="en" lang="en" title="English">EN</button>
+    </div>
+
+    <a href="#buyurtma" class="btn btn--primary header__cta"><svg class="ic-fill"><use href="#i-send"/></svg><span data-i18n>Buyurtma berish</span></a>
 
     <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
@@ -91,25 +98,25 @@
 
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="pill">AI <i>•</i> Video <i>•</i> Dizayn <i>•</i> Mini-serial</span>
-      <h1 class="hero__title">Sun’iy intellekt bilan <span class="grad-text">kreativ videolar yarating!</span></h1>
-      <p class="hero__text">Reklama roliklari, Instagram mini-seriallar, dizayn va boshqa raqamli kontentlarni biznesingiz uchun tez, sifatli va hamyonbop narxda tayyorlaymiz.</p>
+      <span class="pill">AI <i>•</i> <span data-i18n>Video</span> <i>•</i> <span data-i18n>Dizayn</span> <i>•</i> <span data-i18n>Mini-serial</span></span>
+      <h1 class="hero__title"><span data-i18n>Sun’iy intellekt bilan</span> <span class="grad-text" data-i18n>kreativ videolar yarating!</span></h1>
+      <p class="hero__text" data-i18n>Reklama roliklari, Instagram mini-seriallar, dizayn va boshqa raqamli kontentlarni biznesingiz uchun tez, sifatli va hamyonbop narxda tayyorlaymiz.</p>
       <div class="hero__buttons">
-        <a href="#xizmatlar" class="btn btn--primary btn--lg"><svg class="ic-fill"><use href="#i-play"/></svg>Xizmatlarni ko‘rish</a>
-        <a href="#" class="btn btn--outline btn--lg js-bot-link"><svg class="ic-fill"><use href="#i-send"/></svg>Telegram botga o‘tish</a>
+        <a href="#xizmatlar" class="btn btn--primary btn--lg"><svg class="ic-fill"><use href="#i-play"/></svg><span data-i18n>Xizmatlarni ko‘rish</span></a>
+        <a href="#" class="btn btn--outline btn--lg js-bot-link"><svg class="ic-fill"><use href="#i-send"/></svg><span data-i18n>Telegram botga o‘tish</span></a>
       </div>
       <ul class="stats">
         <li class="stat">
           <svg class="ic ic--stat"><use href="#i-frame"/></svg>
-          <div><strong>6</strong><span>Xizmat yo‘nalishi</span></div>
+          <div><strong>6</strong><span data-i18n>Xizmat yo‘nalishi</span></div>
         </li>
         <li class="stat">
           <svg class="ic ic--stat"><use href="#i-clock"/></svg>
-          <div><strong>24 soat</strong><span>Javob muddati</span></div>
+          <div><strong data-i18n>24 soat</strong><span data-i18n>Javob muddati</span></div>
         </li>
         <li class="stat">
           <svg class="ic ic--stat"><use href="#i-bolt"/></svg>
-          <div><strong>Bepul</strong><span>Sinov namunasi</span></div>
+          <div><strong data-i18n>Bepul</strong><span data-i18n>Sinov namunasi</span></div>
         </li>
       </ul>
     </div>
@@ -120,39 +127,39 @@
 <section class="section section--services" id="xizmatlar">
   <div class="container">
     <div class="section__head">
-      <h2 class="section__title">Xizmatlarimiz</h2>
-      <p class="section__sub">Biz sizga raqamli ijodning to‘liq yechimini taklif qilamiz.</p>
+      <h2 class="section__title" data-i18n>Xizmatlarimiz</h2>
+      <p class="section__sub" data-i18n>Biz sizga raqamli ijodning to‘liq yechimini taklif qilamiz.</p>
     </div>
     <div class="services">
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-video"/></svg>
-        <h3>Reels videolar</h3>
-        <p>Instagram uchun qisqa va jozibali videolar</p>
+        <h3 data-i18n>Reels videolar</h3>
+        <p data-i18n>Instagram uchun qisqa va jozibali videolar</p>
       </article>
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-clapper"/></svg>
-        <h3>Mini-seriallar</h3>
-        <p>Qisqa hikoyali seriallar (3–5 qism)</p>
+        <h3 data-i18n>Mini-seriallar</h3>
+        <p data-i18n>Qisqa hikoyali seriallar (3–5 qism)</p>
       </article>
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-ai"/></svg>
-        <h3>AI reklama roliklari</h3>
-        <p>Sun’iy intellekt yordamida kreativ reklamalar</p>
+        <h3 data-i18n>AI reklama roliklari</h3>
+        <p data-i18n>Sun’iy intellekt yordamida kreativ reklamalar</p>
       </article>
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-palette"/></svg>
-        <h3>Grafik dizayn</h3>
-        <p>Logotip, banner va reklama maketlari</p>
+        <h3 data-i18n>Grafik dizayn</h3>
+        <p data-i18n>Logotip, banner va reklama maketlari</p>
       </article>
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-user"/></svg>
-        <h3>Virtual qahramonlar</h3>
-        <p>Brend uchun AI obrazlar va boshlovchilar</p>
+        <h3 data-i18n>Virtual qahramonlar</h3>
+        <p data-i18n>Brend uchun AI obrazlar va boshlovchilar</p>
       </article>
       <article class="card service">
         <svg class="ic ic--card"><use href="#i-calendar"/></svg>
-        <h3>Kontent reja</h3>
-        <p>Instagram uchun haftalik va oylik kontent rejalar</p>
+        <h3 data-i18n>Kontent reja</h3>
+        <p data-i18n>Instagram uchun haftalik va oylik kontent rejalar</p>
       </article>
     </div>
   </div>
@@ -162,45 +169,45 @@
 <section class="section" id="portfolio">
   <div class="container">
     <div class="section__head">
-      <h2 class="section__title">Portfolio</h2>
-      <p class="section__sub">Bizning ijodiy ishlarimiz bilan tanishing.</p>
+      <h2 class="section__title" data-i18n>Portfolio</h2>
+      <p class="section__sub" data-i18n>Bizning ijodiy ishlarimiz bilan tanishing.</p>
     </div>
 
     <div class="filters" aria-label="Portfolio filtri">
-      <button class="filter is-active" data-filter="all">Barchasi</button>
+      <button class="filter is-active" data-filter="all" data-i18n>Barchasi</button>
       <button class="filter" data-filter="reels">Reels</button>
-      <button class="filter" data-filter="serial">Mini-serial</button>
-      <button class="filter" data-filter="reklama">Reklama</button>
-      <button class="filter" data-filter="dizayn">Dizayn</button>
+      <button class="filter" data-filter="serial" data-i18n>Mini-serial</button>
+      <button class="filter" data-filter="reklama" data-i18n>Reklama</button>
+      <button class="filter" data-filter="dizayn" data-i18n>Dizayn</button>
     </div>
 
     <div class="works">
       <article class="work" data-cat="reklama">
         <img src="assets/img/reklama-roligi.jpg" alt="Quloqchin reklama roligi kadri" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Reklama roligi</span><span class="work__time">0:30</span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Reklama roligi</span><span class="work__time">0:30</span></div>
       </article>
       <article class="work" data-cat="reels">
         <img src="assets/img/kafe-reels.jpg" alt="Kafe uchun Reels kadri" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Kafe Reels</span><span class="work__time">0:20</span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Kafe Reels</span><span class="work__time">0:20</span></div>
       </article>
       <article class="work" data-cat="serial">
         <img src="assets/img/mini-serial-1.jpg" alt="Mini-serial 1-qism kadri" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Mini-serial (1-qism)</span><span class="work__time">2:15</span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Mini-serial (1-qism)</span><span class="work__time">2:15</span></div>
       </article>
       <article class="work" data-cat="dizayn">
         <img src="assets/img/brend-logotipi.jpg" alt="Brend logotipi namunasi" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Brend logotipi</span><span class="work__time"></span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Brend logotipi</span><span class="work__time"></span></div>
       </article>
       <article class="work" data-cat="reklama">
         <img src="assets/img/mahsulot-reklama.jpg" alt="Burger mahsulot reklamasi kadri" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Mahsulot reklama</span><span class="work__time">0:25</span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Mahsulot reklama</span><span class="work__time">0:25</span></div>
       </article>
       <article class="work" data-cat="dizayn">
         <img src="assets/img/instagram-dizayn.jpg" alt="Instagram dizayn namunasi" loading="lazy">
-        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title">Instagram dizayn</span><span class="work__time"></span></div>
+        <div class="work__bar"><span class="work__play"><svg class="ic-fill"><use href="#i-play"/></svg></span><span class="work__title" data-i18n>Instagram dizayn</span><span class="work__time"></span></div>
       </article>
     </div>
-    <p class="note">* Portfolio’dagi ishlar studiya imkoniyatini ko‘rsatish uchun tayyorlangan namunaviy ishlar.</p>
+    <p class="note" data-i18n>* Portfolio’dagi ishlar studiya imkoniyatini ko‘rsatish uchun tayyorlangan namunaviy ishlar.</p>
   </div>
 </section>
 
@@ -208,15 +215,15 @@
 <section class="section section--glow" id="mini-seriallar">
   <div class="container split">
     <div class="split__text">
-      <h2 class="section__title section__title--left">Instagram mini-seriallar</h2>
-      <p class="section__sub section__sub--left">Brendingizni qiziqarli hikoya orqali taniting.<br>Qisqa, ta’sirli va esda qolarli seriallar.</p>
+      <h2 class="section__title section__title--left" data-i18n>Instagram mini-seriallar</h2>
+      <p class="section__sub section__sub--left"><span data-i18n>Brendingizni qiziqarli hikoya orqali taniting.</span><br data-i18n>Qisqa, ta’sirli va esda qolarli seriallar.</p>
       <ul class="features">
-        <li><svg class="ic"><use href="#i-clapper"/></svg>3–5 qismli hikoya</li>
-        <li><svg class="ic"><use href="#i-star"/></svg>Brend integratsiyasi</li>
-        <li><svg class="ic"><use href="#i-chat"/></svg>Ijtimoiy tarmoqlar uchun mos</li>
-        <li><svg class="ic"><use href="#i-palette"/></svg>Kreativ ssenariy va montaj</li>
+        <li><svg class="ic"><use href="#i-clapper"/></svg><span data-i18n>3–5 qismli hikoya</span></li>
+        <li><svg class="ic"><use href="#i-star"/></svg><span data-i18n>Brend integratsiyasi</span></li>
+        <li><svg class="ic"><use href="#i-chat"/></svg><span data-i18n>Ijtimoiy tarmoqlar uchun mos</span></li>
+        <li><svg class="ic"><use href="#i-palette"/></svg><span data-i18n>Kreativ ssenariy va montaj</span></li>
       </ul>
-      <a href="#portfolio" class="btn btn--primary btn--lg js-show-serial">Mini-seriallarimizni ko‘rish</a>
+      <a href="#portfolio" class="btn btn--primary btn--lg js-show-serial" data-i18n>Mini-seriallarimizni ko‘rish</a>
     </div>
     <div class="split__media">
       <img src="assets/img/mini-serial-kolaj.jpg" alt="“Kichik Kafe Hikoyasi” mini-serial namunasi" class="collage" loading="lazy">
@@ -228,51 +235,98 @@
 <section class="section section--services" id="narxlar">
   <div class="container">
     <div class="section__head">
-      <h2 class="section__title">Xizmat paketlari</h2>
-      <p class="section__sub">Sizning ehtiyojingizga mos qulay paketlarni tanlang.</p>
+      <h2 class="section__title" data-i18n>Xizmat paketlari</h2>
+      <p class="section__sub" data-i18n>Sizning ehtiyojingizga mos qulay paketlarni tanlang.</p>
     </div>
 
     <div class="prices">
       <article class="card price">
         <svg class="ic price__ic"><use href="#i-rocket"/></svg>
         <h3 class="price__name">START</h3>
-        <div class="price__value">300 000 <span>so‘m</span></div>
+        <div class="price__value">300 000 <span data-i18n>so‘m</span></div>
         <ul class="price__list">
-          <li><svg class="ic"><use href="#i-check"/></svg>1 ta Reels video</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>2 ta reklama dizayni</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Oddiy kontent g‘oyasi</li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>1 ta Reels video</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>2 ta reklama dizayni</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>Oddiy kontent g‘oyasi</span></li>
         </ul>
-        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="START">Tanlash</a>
+        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="START" data-i18n>Tanlash</a>
       </article>
 
       <article class="card price price--popular">
-        <span class="price__ribbon">Tavsiya etiladi</span>
+        <span class="price__ribbon" data-i18n>Tavsiya etiladi</span>
         <svg class="ic price__ic"><use href="#i-crown"/></svg>
         <h3 class="price__name">BUSINESS</h3>
-        <div class="price__value">900 000 <span>so‘m</span></div>
+        <div class="price__value">900 000 <span data-i18n>so‘m</span></div>
         <ul class="price__list">
-          <li><svg class="ic"><use href="#i-check"/></svg>3 ta Reels video</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>5 ta reklama dizayni</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>1 ta reklama ssenariysi</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Kontent reja</li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>3 ta Reels video</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>5 ta reklama dizayni</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>1 ta reklama ssenariysi</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>Kontent reja</span></li>
         </ul>
-        <a href="#buyurtma" class="btn btn--primary btn--block js-choose" data-plan="BUSINESS">Tanlash</a>
+        <a href="#buyurtma" class="btn btn--primary btn--block js-choose" data-plan="BUSINESS" data-i18n>Tanlash</a>
       </article>
 
       <article class="card price">
         <svg class="ic price__ic"><use href="#i-diamond"/></svg>
         <h3 class="price__name">PREMIUM</h3>
-        <div class="price__value">1 500 000 <span>so‘m</span></div>
+        <div class="price__value">1 500 000 <span data-i18n>so‘m</span></div>
         <ul class="price__list">
-          <li><svg class="ic"><use href="#i-check"/></svg>5 ta Reels video</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>1 ta 3 qismli mini-serial</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>5 ta reklama dizayni</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Kontent strategiyasi</li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>5 ta Reels video</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>1 ta 3 qismli mini-serial</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>5 ta reklama dizayni</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n>Kontent strategiyasi</span></li>
         </ul>
-        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="PREMIUM">Tanlash</a>
+        <a href="#buyurtma" class="btn btn--outline btn--block js-choose" data-plan="PREMIUM" data-i18n>Tanlash</a>
       </article>
     </div>
-    <p class="note note--center">* Narxlar shartli hisob asosidagi namunaviy narxlar. Yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+    <p class="note note--center" data-i18n>* Narxlar shartli hisob asosidagi namunaviy narxlar. Yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+  </div>
+</section>
+
+<!-- ===== NARX KALKULYATORI ===== -->
+<section class="section section--glow" id="kalkulyator">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" data-i18n>Narx kalkulyatori</h2>
+      <p class="section__sub" data-i18n>Xizmat, miqdor va muddatni tanlang: taxminiy narx darhol hisoblanadi.</p>
+    </div>
+    <div class="calc card">
+      <div class="calc__fields">
+        <label class="field">
+          <span data-i18n>Xizmat turi</span>
+          <select id="calcService">
+            <option value="0" data-price="120000" data-unit="dona" data-i18n>Reels video</option>
+            <option value="1" data-price="450000" data-unit="serial (3 qism)" data-i18n>Mini-serial</option>
+            <option value="2" data-price="200000" data-unit="dona" data-i18n>AI reklama roligi</option>
+            <option value="3" data-price="50000" data-unit="dona" data-i18n>Grafik dizayn</option>
+            <option value="4" data-price="300000" data-unit="obraz" data-i18n>Virtual qahramon</option>
+            <option value="5" data-price="150000" data-unit="oy" data-i18n>Kontent reja</option>
+          </select>
+        </label>
+        <div class="field">
+          <span id="calcQtyLabel" data-i18n>Miqdori</span>
+          <div class="qty" role="group" aria-labelledby="calcQtyLabel">
+            <button type="button" class="qty__btn" data-step="-1" aria-label="−1">−</button>
+            <input type="number" id="calcQty" min="1" max="20" value="1" inputmode="numeric" aria-labelledby="calcQtyLabel">
+            <button type="button" class="qty__btn" data-step="1" aria-label="+1">+</button>
+          </div>
+          <small class="calc__unit" id="calcUnit"></small>
+        </div>
+        <fieldset class="field calc__speed">
+          <legend data-i18n>Muddat</legend>
+          <label class="radio"><input type="radio" name="speed" value="1" checked><span><b data-i18n>Standart</b><small data-i18n>5–7 kun</small></span></label>
+          <label class="radio"><input type="radio" name="speed" value="1.3"><span><b data-i18n>Tezkor</b><small data-i18n>2–3 kun, +30%</small></span></label>
+        </fieldset>
+      </div>
+      <div class="calc__result">
+        <span class="calc__label" data-i18n>Taxminiy narx</span>
+        <output class="calc__total" id="calcTotal" for="calcService calcQty"></output>
+        <p class="calc__break" id="calcBreak"></p>
+        <p class="calc__hint" id="calcHint" hidden></p>
+        <a href="#buyurtma" class="btn btn--primary btn--block" id="calcOrder"><svg class="ic-fill"><use href="#i-send"/></svg><span data-i18n>Shu hisob bilan buyurtma berish</span></a>
+        <p class="note" data-i18n>* Shartli hisob: narxlar namunaviy, yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -280,28 +334,45 @@
 <section class="section section--glow" id="biz-haqimizda">
   <div class="container split split--about">
     <div class="split__text">
-      <h2 class="section__title section__title--left">Biz haqimizda</h2>
-      <p class="section__sub section__sub--left">UCHQUN — sun’iy intellekt va zamonaviy texnologiyalar asosida raqamli kontent yaratuvchi kreativ studiya. Biz g‘oyalarni zamonaviy videolar, dizaynlar va hikoyali seriallar orqali hayotga tatbiq etamiz.</p>
+      <h2 class="section__title section__title--left" data-i18n>Biz haqimizda</h2>
+      <p class="section__sub section__sub--left" data-i18n>UCHQUN — sun’iy intellekt va zamonaviy texnologiyalar asosida raqamli kontent yaratuvchi kreativ studiya. Biz g‘oyalarni zamonaviy videolar, dizaynlar va hikoyali seriallar orqali hayotga tatbiq etamiz.</p>
       <ul class="stats stats--about">
-        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-frame"/></svg><strong>6</strong><span>Xizmat turi</span></li>
-        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-wallet"/></svg><strong>3</strong><span>Paket</span></li>
-        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-clock"/></svg><strong>24 soat</strong><span>Javob muddati</span></li>
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-frame"/></svg><strong>6</strong><span data-i18n>Xizmat turi</span></li>
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-wallet"/></svg><strong>3</strong><span data-i18n>Paket</span></li>
+        <li class="stat stat--col"><svg class="ic ic--stat"><use href="#i-clock"/></svg><strong data-i18n>24 soat</strong><span data-i18n>Javob muddati</span></li>
       </ul>
     </div>
     <figure class="split__media team">
       <img src="assets/img/jamoa.jpg" alt="UCHQUN jamoasi obrazi (AI illyustratsiya)" loading="lazy">
-      <figcaption>Illyustratsiya: AI yordamida yaratilgan obraz</figcaption>
+      <figcaption data-i18n>Illyustratsiya: AI yordamida yaratilgan obraz</figcaption>
     </figure>
   </div>
   <div class="container about-cards">
     <div class="card about-card">
       <svg class="ic about-card__ic"><use href="#i-target"/></svg>
-      <div><h4>Bizning maqsadimiz</h4><p>Kichik bizneslar uchun qulay, kreativ va samarali media yechimlar yaratish.</p></div>
+      <div><h4 data-i18n>Bizning maqsadimiz</h4><p data-i18n>Kichik bizneslar uchun qulay, kreativ va samarali media yechimlar yaratish.</p></div>
     </div>
     <div class="card about-card">
       <svg class="ic about-card__ic"><use href="#i-diamond"/></svg>
-      <div><h4>Bizning qadriyatlarimiz</h4><p>Ijodkorlik <i>•</i> Sifat <i>•</i> Ishonch <i>•</i> Natija</p></div>
+      <div><h4 data-i18n>Bizning qadriyatlarimiz</h4><p><span data-i18n>Ijodkorlik</span> <i>•</i> <span data-i18n>Sifat</span> <i>•</i> <span data-i18n>Ishonch</span> <i>•</i> <span data-i18n>Natija</span></p></div>
     </div>
+  </div>
+</section>
+
+<!-- ===== MIJOZLAR FIKRI ===== -->
+<section class="section section--services" id="fikrlar">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" data-i18n>Mijozlar fikri</h2>
+      <p class="section__sub" data-i18n>Buyurtmasi bajarilgan mijozlarimizning haqiqiy fikrlari.</p>
+    </div>
+    <div class="reviews" id="reviews"></div>
+    <div class="card reviews__empty" id="reviewsEmpty">
+      <svg class="ic ic--card"><use href="#i-chat"/></svg>
+      <h3 data-i18n>Hozircha fikrlar yo‘q</h3>
+      <p data-i18n>Buyurtmangiz tayyor bo‘lgach, Telegram bot sizdan baho so‘raydi. Fikringiz tekshiruvdan so‘ng shu yerda chiqadi.</p>
+    </div>
+    <p class="note note--center" data-i18n>* Fikrlar faqat buyurtmasi bajarilgan mijozlardan qabul qilinadi va e’londan oldin tekshiriladi.</p>
   </div>
 </section>
 
@@ -309,13 +380,13 @@
 <section class="section section--services" id="aloqa">
   <div class="container split split--contact">
     <div class="split__text">
-      <h2 class="section__title section__title--left">Biz bilan bog‘laning</h2>
-      <p class="section__sub section__sub--left">Savollaringiz bormi? Biz har doim aloqadamiz!</p>
+      <h2 class="section__title section__title--left" data-i18n>Biz bilan bog‘laning</h2>
+      <p class="section__sub section__sub--left" data-i18n>Savollaringiz bormi? Biz har doim aloqadamiz!</p>
       <div class="contacts">
         <a class="contact-card" href="#" data-contact="telegram"><span class="contact-card__ic contact-card__ic--tg"><svg class="ic-fill"><use href="#i-send"/></svg></span><span><b>Telegram</b><small data-value="telegram">@UchqunStudio_bot</small></span></a>
-        <a class="contact-card" href="#" data-contact="phone"><span class="contact-card__ic contact-card__ic--ph"><svg class="ic-fill"><use href="#i-phone"/></svg></span><span><b>Telefon</b><small data-value="phone">Tez orada e’lon qilinadi</small></span></a>
-        <a class="contact-card" href="#" data-contact="email"><span class="contact-card__ic contact-card__ic--em"><svg class="ic-fill"><use href="#i-mail"/></svg></span><span><b>Email</b><small data-value="email">Tez orada e’lon qilinadi</small></span></a>
-        <div class="contact-card"><span class="contact-card__ic contact-card__ic--loc"><svg class="ic-fill"><use href="#i-pinfill"/></svg></span><span><b>Manzil</b><small>Farg‘ona shahri</small></span></div>
+        <a class="contact-card" href="#" data-contact="phone"><span class="contact-card__ic contact-card__ic--ph"><svg class="ic-fill"><use href="#i-phone"/></svg></span><span><b data-i18n>Telefon</b><small data-value="phone" data-i18n>Tez orada e’lon qilinadi</small></span></a>
+        <a class="contact-card" href="#" data-contact="email"><span class="contact-card__ic contact-card__ic--em"><svg class="ic-fill"><use href="#i-mail"/></svg></span><span><b>Email</b><small data-value="email" data-i18n>Tez orada e’lon qilinadi</small></span></a>
+        <div class="contact-card"><span class="contact-card__ic contact-card__ic--loc"><svg class="ic-fill"><use href="#i-pinfill"/></svg></span><span><b data-i18n>Manzil</b><small data-i18n>Farg‘ona shahri</small></span></div>
       </div>
     </div>
     <div class="map" aria-label="Farg‘ona shahri xaritasi (sxematik)">
@@ -338,7 +409,7 @@
         <path d="M-20 400 C150 360 260 400 360 380 S520 340 640 360" stroke="#2b1f52" stroke-width="16" fill="none" opacity=".7"/>
       </svg>
       <div class="map__pin"><svg class="ic-fill"><use href="#i-pinfill"/></svg></div>
-      <div class="map__label"><b>Farg‘ona</b><small>Farg‘ona shahri, markaz</small></div>
+      <div class="map__label"><b data-i18n>Farg‘ona</b><small data-i18n>Farg‘ona shahri, markaz</small></div>
     </div>
   </div>
 </section>
@@ -347,42 +418,75 @@
 <section class="section section--glow" id="buyurtma">
   <div class="container split split--order">
     <div class="split__text">
-      <h2 class="section__title section__title--left">Buyurtma berish</h2>
-      <p class="section__sub section__sub--left">Kerakli xizmatni tanlang va ma’lumotlaringizni qoldiring.</p>
+      <h2 class="section__title section__title--left" data-i18n>Buyurtma berish</h2>
+      <p class="section__sub section__sub--left" data-i18n>Kerakli xizmatni tanlang va ma’lumotlaringizni qoldiring.</p>
       <img src="assets/img/klaper.jpg" alt="" class="order__art" loading="lazy">
     </div>
 
     <form class="card form" id="orderForm" novalidate>
       <label class="field">
-        <span>Xizmat turi</span>
+        <span data-i18n>Xizmat turi</span>
         <select name="service" id="serviceSelect">
-          <option>Reels video</option>
-          <option>Mini-serial</option>
-          <option>AI reklama roligi</option>
-          <option>Grafik dizayn</option>
-          <option>Virtual qahramon</option>
-          <option>Kontent reja</option>
-          <option>START paketi</option>
-          <option>BUSINESS paketi</option>
-          <option>PREMIUM paketi</option>
+          <option value="Reels video" data-i18n>Reels video</option>
+          <option value="Mini-serial" data-i18n>Mini-serial</option>
+          <option value="AI reklama roligi" data-i18n>AI reklama roligi</option>
+          <option value="Grafik dizayn" data-i18n>Grafik dizayn</option>
+          <option value="Virtual qahramon" data-i18n>Virtual qahramon</option>
+          <option value="Kontent reja" data-i18n>Kontent reja</option>
+          <option value="START paketi" data-i18n>START paketi</option>
+          <option value="BUSINESS paketi" data-i18n>BUSINESS paketi</option>
+          <option value="PREMIUM paketi" data-i18n>PREMIUM paketi</option>
         </select>
       </label>
       <label class="field">
-        <span>Ism va familiya</span>
+        <span data-i18n>Ism va familiya</span>
         <input type="text" name="name" required autocomplete="name">
       </label>
       <label class="field">
-        <span>Telefon raqam</span>
+        <span data-i18n>Telefon raqam</span>
         <input type="tel" name="phone" placeholder="+998 90 123 45 67" required autocomplete="tel" inputmode="tel">
       </label>
       <label class="field">
-        <span>Buyurtma tafsilotlari</span>
-        <textarea name="message" rows="3" placeholder="(Video mavzusi, g‘oya yoki qo‘shimcha talablar...)"></textarea>
+        <span data-i18n>Buyurtma tafsilotlari</span>
+        <textarea name="message" rows="3" data-i18n-ph placeholder="(Video mavzusi, g‘oya yoki qo‘shimcha talablar...)"></textarea>
       </label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button type="submit" class="btn btn--primary btn--lg btn--block"><svg class="ic-fill"><use href="#i-send"/></svg>Buyurtmani yuborish</button>
+      <button type="submit" class="btn btn--primary btn--lg btn--block"><svg class="ic-fill"><use href="#i-send"/></svg><span data-i18n>Buyurtmani yuborish</span></button>
       <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
+  </div>
+</section>
+<!-- ===== BUYURTMA HOLATI ===== -->
+<section class="section" id="holat">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" data-i18n>Buyurtma holati</h2>
+      <p class="section__sub" data-i18n>Buyurtma raqami va telefon raqamingizning oxirgi 4 raqamini kiriting.</p>
+    </div>
+    <div class="track">
+      <form class="card form track__form" id="trackForm" novalidate>
+        <label class="field">
+          <span data-i18n>Buyurtma raqami</span>
+          <input type="text" name="id" inputmode="numeric" autocomplete="off" required data-i18n-ph placeholder="masalan: 12">
+        </label>
+        <label class="field">
+          <span data-i18n>Telefonning oxirgi 4 raqami</span>
+          <input type="text" name="phone" inputmode="numeric" maxlength="4" autocomplete="off" required placeholder="4433">
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n>Tekshirish</button>
+        <p class="form__status" id="trackStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="card track__result" id="trackResult" hidden>
+        <p class="track__title" id="trackTitle"></p>
+        <ol class="steps" id="trackSteps">
+          <li data-step="new"><span class="steps__dot"></span><b data-i18n>Qabul qilindi</b></li>
+          <li data-step="progress"><span class="steps__dot"></span><b data-i18n>Ishlanmoqda</b></li>
+          <li data-step="done"><span class="steps__dot"></span><b data-i18n>Tayyor</b></li>
+        </ol>
+        <p class="track__meta" id="trackMeta"></p>
+      </div>
+    </div>
+    <p class="note note--center"><span data-i18n>Telegram orqali buyurtma bergan bo‘lsangiz, holat o‘zgarganda bot sizga o‘zi xabar beradi.</span> <a href="#" class="link js-bot-track" data-i18n>Botda tekshirish</a></p>
   </div>
 </section>
 </main>
@@ -391,15 +495,16 @@
   <div class="container footer__inner">
     <a href="#bosh" class="logo logo--sm">
       <img src="assets/logo.svg" alt="" class="logo__img" width="44" height="44">
-      <span class="logo__text"><span class="logo__name">UCHQUN</span><span class="logo__tag">Raqamli ijod studiyasi</span></span>
+      <span class="logo__text"><span class="logo__name">UCHQUN</span><span class="logo__tag" data-i18n>Raqamli ijod studiyasi</span></span>
     </a>
     <nav class="footer__nav" aria-label="Pastki menyu">
-      <a href="#xizmatlar">Xizmatlar</a><a href="#portfolio">Portfolio</a><a href="#mini-seriallar">Mini-seriallar</a><a href="#narxlar">Narxlar</a><a href="#biz-haqimizda">Biz haqimizda</a><a href="#aloqa">Aloqa</a>
+      <a href="#xizmatlar" data-i18n>Xizmatlar</a><a href="#portfolio" data-i18n>Portfolio</a><a href="#mini-seriallar" data-i18n>Mini-seriallar</a><a href="#narxlar" data-i18n>Narxlar</a><a href="#kalkulyator" data-i18n>Kalkulyator</a><a href="#biz-haqimizda" data-i18n>Biz haqimizda</a><a href="#fikrlar" data-i18n>Mijozlar fikri</a><a href="#holat" data-i18n>Buyurtma holati</a><a href="#aloqa" data-i18n>Aloqa</a>
     </nav>
-    <p class="footer__copy">© 2026 UCHQUN. “Tadbirkorlik asoslari” fanidan o‘quv loyihasi.</p>
+    <p class="footer__copy" data-i18n>© 2026 UCHQUN. “Tadbirkorlik asoslari” fanidan o‘quv loyihasi.</p>
   </div>
 </footer>
 
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
