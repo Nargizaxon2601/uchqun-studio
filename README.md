@@ -67,28 +67,32 @@ assets/           — logotip, hero rasmi va boshqa rasmlar
 
 ## Telegram bot — @UchqunStudio_bot
 
-Bot `bot/` papkasida (Python, Flask + requests). Imkoniyatlari:
+Bot `bot/` papkasida: asosiy versiya Cloudflare Workers + D1 da (JavaScript), zaxira versiya kompyuterda (Python). Imkoniyatlari:
 
 - **/start** — salomlashish va menyu: Xizmatlar, Narxlar, Portfolio, Buyurtma berish, Aloqa;
 - **Buyurtma berish** — 4 bosqich: xizmat turi → ism → telefon («📱 Raqamni yuborish» tugmasi) → tafsilotlar → tasdiqlash;
-- har bir buyurtma studiya egasiga Telegram orqali darhol yuboriladi va SQLite bazaga yoziladi;
+- har bir buyurtma studiya egasiga Telegram orqali darhol yuboriladi va bazaga (D1 / SQLite) yoziladi;
 - **sayt formasi** mijozni tanlangan xizmat bilan botga yo‘naltiradi (server bo‘lsa, `/order` orqali to‘g‘ridan-to‘g‘ri yuboradi). Bot tokeni saytda yo‘q;
 - **/stats** (faqat egasi uchun) — jami buyurtmalar, bot va sayt bo‘yicha, bugun / 7 kun, xizmatlar kesimida; **/oxirgi** — oxirgi 10 ta buyurtma;
 - botga yozilgan oddiy savollar ham egaga yetkaziladi.
 
 | Fayl | Vazifasi |
 |---|---|
-| `bot/uchqun_bot.py` | bot mantiqi, matnlar, SQLite baza |
-| `bot/app.py` | webhook rejimi (hosting uchun) va sayt formasi uchun `/order` |
-| `bot/polling.py`, `bot/start_bot.bat` | botni kompyuterda ishga tushirish |
-| `bot/setup_pythonanywhere.sh` | PythonAnywhere'da bir buyruq bilan sozlash |
-| `bot/tests/` | soxta Telegram server bilan avtomatik testlar |
+| `bot/cloudflare/worker.js` | **asosiy:** Cloudflare Workers + D1 da 24/7 ishlaydigan bot (bepul, kartasiz) |
+| `bot/cloudflare/README.md` | Cloudflare'ga joylash qadamlari |
+| `bot/uchqun_bot.py`, `bot/polling.py`, `bot/start_bot.bat` | zaxira: botni o‘z kompyuterda ishga tushirish (Python) |
+| `bot/app.py`, `bot/setup_pythonanywhere.sh` | Python versiyasi uchun webhook server |
+| `bot/tests/`, `bot/cloudflare/test/` | soxta Telegram server bilan avtomatik testlar |
 
 ### Xavfsizlik
 
-Token faqat `bot/.env` faylida saqlanadi, u `.gitignore` orqali git'dan chiqarilgan. Webhook so‘rovlari maxfiy sarlavha bilan tekshiriladi, sayt formasi faqat sayt manzilidan qabul qilinadi va bitta IP'dan 10 daqiqada 5 tadan ortiq so‘rov rad etiladi.
+Token Cloudflare Secret'da (yoki kompyuterda `bot/.env` faylida, u `.gitignore` orqali git'dan chiqarilgan) saqlanadi. Webhook so‘rovlari maxfiy sarlavha bilan tekshiriladi, sayt formasi faqat sayt manzilidan qabul qilinadi va bitta IP'dan 10 daqiqada 5 tadan ortiq so‘rov rad etiladi.
 
-### Botni ishga tushirish (Windows, Python 3.10–3.14)
+### 24/7 joylash: Cloudflare Workers
+
+Qadamlar: [bot/cloudflare/README.md](bot/cloudflare/README.md).
+
+### Zaxira: kompyuterda ishga tushirish (Windows, Python 3.10–3.14)
 
 1. GitHub'da **Code → Download ZIP** ni bosing va arxivni oching.
 2. `bot` papkasidagi **`start_bot.bat`** faylini ikki marta bosing.
