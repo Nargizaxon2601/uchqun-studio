@@ -158,6 +158,8 @@ class BotFlowTest(unittest.TestCase):
         self.send(msg(CLIENT, "/start plan_premium"))
         st, data = webapp.bot.db.get_state(222)
         self.assertEqual((st, data["service"]), ("name", "PREMIUM paketi"))
+        self.send(msg(CLIENT, "/start svc_3"))  # saytdan: Grafik dizayn
+        self.assertEqual(webapp.bot.db.get_state(222)[1]["service"], "Grafik dizayn")
         out = self.send(msg(CLIENT, ub.BTN_CANCEL))
         self.assertIn("bekor", out[0]["text"])
         self.assertIsNone(webapp.bot.db.get_state(222)[0])

@@ -67,51 +67,49 @@ assets/           — logotip, hero rasmi va boshqa rasmlar
 
 ## Telegram bot — @UchqunStudio_bot
 
-Bot `bot/` papkasida (Python, Flask + requests). Imkoniyatlari:
+Bot `bot/` papkasida: asosiy versiya Cloudflare Workers + D1 da (JavaScript), zaxira versiya kompyuterda (Python). Imkoniyatlari:
 
 - **/start** — salomlashish va menyu: Xizmatlar, Narxlar, Portfolio, Buyurtma berish, Aloqa;
 - **Buyurtma berish** — 4 bosqich: xizmat turi → ism → telefon («📱 Raqamni yuborish» tugmasi) → tafsilotlar → tasdiqlash;
-- har bir buyurtma studiya egasiga Telegram orqali darhol yuboriladi va SQLite bazaga yoziladi;
-- **sayt formasi** ham buyurtmani bot serveriga (`/order`) yuboradi, u esa egaga yetkazadi. Bot tokeni saytda yo‘q, faqat serverda;
+- har bir buyurtma studiya egasiga Telegram orqali darhol yuboriladi va bazaga (D1 / SQLite) yoziladi;
+- **sayt formasi** mijozni tanlangan xizmat bilan botga yo‘naltiradi (server bo‘lsa, `/order` orqali to‘g‘ridan-to‘g‘ri yuboradi). Bot tokeni saytda yo‘q;
 - **/stats** (faqat egasi uchun) — jami buyurtmalar, bot va sayt bo‘yicha, bugun / 7 kun, xizmatlar kesimida; **/oxirgi** — oxirgi 10 ta buyurtma;
 - botga yozilgan oddiy savollar ham egaga yetkaziladi.
 
 | Fayl | Vazifasi |
 |---|---|
-| `bot/uchqun_bot.py` | bot mantiqi, matnlar, SQLite baza |
-| `bot/app.py` | webhook rejimi (hosting uchun) va sayt formasi uchun `/order` |
-| `bot/polling.py` | kompyuterda sinash uchun |
-| `bot/setup_pythonanywhere.sh` | PythonAnywhere'da bir buyruq bilan sozlash |
-| `bot/tests/` | soxta Telegram server bilan avtomatik testlar |
+| `bot/cloudflare/worker.js` | **asosiy:** Cloudflare Workers + D1 da 24/7 ishlaydigan bot (bepul, kartasiz) |
+| `bot/cloudflare/README.md` | Cloudflare'ga joylash qadamlari |
+| `bot/uchqun_bot.py`, `bot/polling.py`, `bot/start_bot.bat` | zaxira: botni o‘z kompyuterda ishga tushirish (Python) |
+| `bot/app.py`, `bot/setup_pythonanywhere.sh` | Python versiyasi uchun webhook server |
+| `bot/tests/`, `bot/cloudflare/test/` | soxta Telegram server bilan avtomatik testlar |
 
 ### Xavfsizlik
 
-Token faqat `bot/.env` faylida saqlanadi, u `.gitignore` orqali git'dan chiqarilgan. Webhook so‘rovlari maxfiy sarlavha bilan tekshiriladi, sayt formasi faqat sayt manzilidan qabul qilinadi va bitta IP'dan 10 daqiqada 5 tadan ortiq so‘rov rad etiladi.
+Token Cloudflare Secret'da (yoki kompyuterda `bot/.env` faylida, u `.gitignore` orqali git'dan chiqarilgan) saqlanadi. Webhook so‘rovlari maxfiy sarlavha bilan tekshiriladi, sayt formasi faqat sayt manzilidan qabul qilinadi va bitta IP'dan 10 daqiqada 5 tadan ortiq so‘rov rad etiladi.
 
-### PythonAnywhere'ga joylash (bepul, 24/7)
+### 24/7 joylash: Cloudflare Workers
 
-1. https://www.pythonanywhere.com → **Pricing & signup → Create a Beginner account** (bepul). Username: `uchqunstudio`.
-2. **Web** bo‘limi → **Add a new web app** → *Next* → **Manual configuration** → **Python 3.10** (yoki undan yangi) → *Next*.
-3. **Consoles** bo‘limi → **Bash** → quyidagini kiriting:
-   ```bash
-   git clone https://github.com/Nargizaxon2601/uchqun-studio.git && bash uchqun-studio/bot/setup_pythonanywhere.sh
-   ```
-   Skript bot tokenini (ekranda ko‘rinmaydi) va o‘zingiz o‘ylab topgan maxfiy kodni so‘raydi.
-4. **Web** bo‘limida yashil **Reload** tugmasini bosing. `https://uchqunstudio.pythonanywhere.com` sahifasida `"ok": true` chiqadi.
-5. Telegram'da @UchqunStudio_bot ga `/admin MAXFIY_KOD` yozing: endi buyurtmalar sizga keladi.
+Qadamlar: [bot/cloudflare/README.md](bot/cloudflare/README.md).
 
-Bepul tarifda ilovani har 3 oyda bir marta **Web → "Run until 3 months from today"** tugmasi bilan uzaytirish kerak.
+### Zaxira: kompyuterda ishga tushirish (Windows, Python 3.10–3.14)
 
-Agar username boshqacha bo‘lsa, `js/main.js` dagi `orderEndpoint` manzilini `https://USERNAME.pythonanywhere.com/order` ga o‘zgartiring.
+1. GitHub'da **Code → Download ZIP** ni bosing va arxivni oching.
+2. `bot` papkasidagi **`start_bot.bat`** faylini ikki marta bosing.
+3. Birinchi marta token va o‘zingiz o‘ylab topgan maxfiy kod so‘raladi. Ular `bot/.env` fayliga saqlanadi va git'ga tushmaydi.
+4. Telegram'da botga `/admin MAXFIY_KOD` yozing: endi buyurtmalar sizga keladi.
 
-### Kompyuterda sinash
+Bot kompyuter yoqiq va qora oyna ochiq turgan paytda ishlaydi. Buyurtmalar `bot/uchqun.db` faylida saqlanadi.
+
+Sayt formasi: `js/main.js` dagi `orderEndpoint` bo‘sh bo‘lsa, forma mijozni tanlangan xizmat bilan botga yo‘naltiradi (`t.me/UchqunStudio_bot?start=svc_N`), buyurtma botda yakunlanadi. Bot doimiy serverga joylansa, `orderEndpoint` ga `https://SERVER/order` yoziladi va forma buyurtmani to‘g‘ridan-to‘g‘ri yuboradi (`bot/app.py`, PythonAnywhere uchun `bot/setup_pythonanywhere.sh`).
+
+### Boshqa tizimlarda va testlar
 
 ```bash
 cd bot
 pip install -r requirements.txt
-cp .env.example .env      # BOT_TOKEN va ADMIN_CODE ni to‘ldiring
-python polling.py         # botni ishga tushirish
-python -m unittest discover -s tests -v   # testlar
+python polling.py                          # botni ishga tushirish
+python -m unittest discover -s tests -v    # testlar
 ```
 
 ## Saytni kompyuterda ochish

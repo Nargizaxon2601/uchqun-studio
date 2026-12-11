@@ -4,8 +4,9 @@
    Telegram bot tayyor bo‘lganda shu yerni to‘ldiring. */
 const CONFIG = {
   telegramBotUrl: "https://t.me/UchqunStudio_bot",
-  // Bot serveri (PythonAnywhere). Token bu yerda YO‘Q, u faqat serverda saqlanadi.
-  orderEndpoint: "https://uchqunstudio.pythonanywhere.com/order",
+  // Bot serveri manzili (masalan "https://.../order"). Token bu yerda YO‘Q.
+  // Bo‘sh bo‘lsa, forma mijozni tanlangan xizmat bilan Telegram botga yo‘naltiradi.
+  orderEndpoint: "",
   phone: "",               // masalan: "+998 90 123 45 67"
   email: ""                // masalan: "info@uchqun.uz"
 };
@@ -129,13 +130,13 @@ document.addEventListener("DOMContentLoaded", () => {
       } finally {
         btn.disabled = false;
       }
-    } else {
-      // Bot ulanmaguncha: buyurtma brauzerda saqlanadi (sinov rejimi)
-      const saved = JSON.parse(localStorage.getItem("uchqun_orders") || "[]");
-      saved.push(order);
-      localStorage.setItem("uchqun_orders", JSON.stringify(saved));
-      setStatus("Rahmat! Buyurtmangiz qabul qilindi (sinov rejimi: Telegram bot ulanganidan so‘ng arizalar to‘g‘ridan-to‘g‘ri yuboriladi).", "ok");
-      form.reset();
+    } else if (CONFIG.telegramBotUrl) {
+      // Buyurtma Telegram botda yakunlanadi: tanlangan xizmat botga uzatiladi
+      const idx = [...serviceSelect.options].findIndex(o => o.value === data.service);
+      const url = CONFIG.telegramBotUrl + "?start=" + (idx >= 0 ? "svc_" + idx : "order");
+      setStatus("Rahmat! Buyurtmani yakunlash uchun Telegram botimiz ochilmoqda...", "ok");
+      const win = window.open(url, "_blank");
+      if (win) win.opener = null; else location.href = url;
     }
   });
   function setStatus(text, type) {
